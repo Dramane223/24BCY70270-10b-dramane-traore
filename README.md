@@ -1,36 +1,104 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📝 PostApp - Next.js Full-Stack Application
 
-## Getting Started
+A full-stack Next.js app with secure authentication, posts, and comments.
 
-First, run the development server:
+## 👨‍💻 Author
+**Dramane Traore** - UID: `24BCY70270`
 
+---
+
+## 🚀 Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **Database:** MongoDB + Mongoose
+- **Auth:** JWT + HTTP-only Cookies + Argon2
+- **Styling:** Tailwind CSS + shadcn/ui
+- **State:** Zustand
+- **Validation:** Zod + React Hook Form
+
+---
+
+## 📁 Project Structure
+10b-me/
+├── app/              # Pages & API routes
+├── components/       # UI components
+├── models/           # User, Post, Comment schemas
+├── services/         # Business logic
+├── lib/              # DB, JWT, API utilities
+└── store/            # Zustand auth store
+
+---
+
+## ⚙️ Setup
+
+1. **Install dependencies:**
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Configure `.env.local`:**
+```env
+MONGO_URI=mongodb+srv://cu:cu@cu.z8rxqlg.mongodb.net/10b_fullstack?appName=cu
+JWT_SECRET=f7k2x9p4m8q1w6n3r5t0y7e2u9i4o6a1s8d3f5g7h0j2k4l6z1x3c5v7b9n2m4
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. **Run the app:**
+```bash
+pnpm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000)
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🔐 Features
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+✅ User registration & login  
+✅ Secure JWT authentication (HTTP-only cookies)  
+✅ Create, view, delete posts  
+✅ Paginated posts list  
+✅ Comments on posts  
+✅ Protected routes  
+✅ Responsive UI  
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 📊 Database Models
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Model | Fields |
+|-------|--------|
+| **User** | name, email, password (hashed) |
+| **Post** | userId, title, description |
+| **Comment** | postId, userId, content |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🛠️ API Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/auth/register` | POST | Create account |
+| `/api/auth/login` | POST | Login |
+| `/api/auth/logout` | POST | Logout |
+| `/api/posts` | GET, POST | Get/Create posts |
+| `/api/posts/mine` | GET | User's posts |
+| `/api/posts/[id]` | GET, DELETE | Single post |
+| `/api/posts/[id]/comments` | GET, POST | Comments |
+
+---
+
+## 🎯 Key Concepts
+
+- **Secure Auth:** Argon2 password hashing + HTTP-only cookies
+- **Clean Architecture:** Separated services & utilities
+- **Type Safety:** TypeScript + Zod validation
+- **Modern React:** Hooks, forms, state management
+
+---
+
+## 📄 License
+Educational project - Experiment 10b
+
+---
+
+**Built with ❤️ by Dramane Traore (24BCY70270)**
