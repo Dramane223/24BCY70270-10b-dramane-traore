@@ -100,5 +100,3 @@ Open [http://localhost:3000](http://localhost:3000)
 Educational project - Experiment 10b
 
 ---
-
-**Built with ❤️ by Dramane Traore (24BCY70270)**
